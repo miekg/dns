@@ -656,6 +656,9 @@ func unpackDataDomainNames(msg []byte, off, end int) ([]string, int, error) {
 			return servers, len(msg), err
 		}
 		servers = append(servers, s)
+		if len(servers) > 10 {
+			return nil, len(msg), &Error{err: "too many servers"}
+		}
 	}
 	return servers, off, nil
 }
